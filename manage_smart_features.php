@@ -93,6 +93,18 @@ $formValue = static fn(string $key): string =>
 						name = "status_filter"
 						value = "<?= adminEscape($status) ?>"
 					>
+					<input
+						type = "hidden"
+						name = "remove_image"
+						id = "remove-smart-feature-image"
+						value = "<?= ($_POST['remove_image'] ?? '0') === '1' ? '1' : '0' ?>"
+					>
+					<input
+						type = "hidden"
+						name = "remove_pdf"
+						id = "remove-smart-feature-pdf"
+						value = "<?= ($_POST['remove_pdf'] ?? '0') === '1' ? '1' : '0' ?>"
+					>
 					<div class = "admin-post-form-grid">
 						<section
 							class = "admin-post-form-section"
@@ -180,7 +192,9 @@ $formValue = static fn(string $key): string =>
 									for = "smart-feature-image"
 								>Game image <span class = "text-muted">(optional)</span ></label >
 								<?php
-								$imagePreview = smartFeatureAdminAsset($submission["item_image"], "image");
+								$imagePreview = ($_POST["remove_image"] ?? "0") === "1"
+									? null
+									: smartFeatureAdminAsset($submission["item_image"], "image");
 								renderFileUpload(
 									[
 										"id" => "smart-feature-image",
@@ -191,7 +205,9 @@ $formValue = static fn(string $key): string =>
 										"types" => "JPG, JPEG and PNG images only",
 										"max_size" => "maximum 5MB",
 										"current_url" => $imagePreview ?? "",
-										"current_name" => $imagePreview !== null ? basename($imagePreview) : ""
+										"current_name" => $imagePreview !== null ? basename($imagePreview) : "",
+										"allow_delete" => true,
+										"delete_target" => "remove-smart-feature-image"
 									]
 								);
 								?>
@@ -202,7 +218,9 @@ $formValue = static fn(string $key): string =>
 									for = "smart-feature-pdf"
 								>Description PDF <span class = "text-muted">(optional)</span ></label >
 								<?php
-								$pdfPreview = smartFeatureAdminAsset($submission["description_file"], "pdf");
+								$pdfPreview = ($_POST["remove_pdf"] ?? "0") === "1"
+									? null
+									: smartFeatureAdminAsset($submission["description_file"], "pdf");
 								renderFileUpload(
 									[
 										"id" => "smart-feature-pdf",
@@ -213,7 +231,9 @@ $formValue = static fn(string $key): string =>
 										"types" => "PDF files only",
 										"max_size" => "maximum 7MB",
 										"current_url" => $pdfPreview ?? "",
-										"current_name" => $pdfPreview !== null ? basename($pdfPreview) : ""
+										"current_name" => $pdfPreview !== null ? basename($pdfPreview) : "",
+										"allow_delete" => true,
+										"delete_target" => "remove-smart-feature-pdf"
 									]
 								);
 								?>

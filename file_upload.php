@@ -17,6 +17,8 @@ function renderFileUpload(array $config): void
 	$allowRemove = !empty($config["allow_remove"]) && $hasCurrent;
 	$removeName = (string)($config["remove_name"] ?? "remove_file");
 	$removeValue = (string)($config["remove_value"] ?? "1");
+	$allowDelete = !empty($config["allow_delete"]) && $hasCurrent;
+	$deleteTarget = (string)($config["delete_target"] ?? "");
 	$theme = ($_SESSION["type"] ?? "user") === "admin" ? "admin" : "user";
 	$icon = $kind === "image" ? "bi-file-earmark-image" : "bi-file-earmark-pdf";
 	?>
@@ -25,6 +27,8 @@ function renderFileUpload(array $config): void
 		data-file-upload
 		data-file-kind = "<?php echo $escape($kind); ?>"
 		data-auto-submit = "<?php echo $autoSubmit ? "true" : "false"; ?>"
+		data-default-label = "<?php echo $escape($label); ?>"
+		data-default-icon = "<?php echo $escape($icon); ?>"
 	>
 		<div class = "file-upload__surface">
 			<div
@@ -32,10 +36,17 @@ function renderFileUpload(array $config): void
 				data-file-upload-visual
 			>
 				<?php if ( $kind === "image" && $hasCurrent ): ?>
-					<img
-						src = "<?php echo $escape($currentUrl); ?>"
-						alt = "Current uploaded image"
+					<a
+						href = "<?php echo $escape($currentUrl); ?>"
+						target = "_blank"
+						rel = "noopener"
+						class = "file-upload__visual-link"
 					>
+						<img
+							src = "<?php echo $escape($currentUrl); ?>"
+							alt = "Current uploaded image"
+						>
+					</a >
 				<?php else: ?>
 					<i
 						class = "bi <?php echo $escape($icon); ?>"
@@ -44,7 +55,7 @@ function renderFileUpload(array $config): void
 				<?php endif; ?>
 			</div >
 			<div class = "file-upload__details">
-				<?php if ( $hasCurrent && $kind !== "image" ): ?>
+				<?php if ( $hasCurrent ): ?>
 					<a
 						class = "file-upload__name"
 						href = "<?php echo $escape($currentUrl); ?>"
@@ -56,7 +67,7 @@ function renderFileUpload(array $config): void
 					<span
 						class = "file-upload__name"
 						data-file-upload-name
-					><?php echo $escape($hasCurrent && $currentName !== "" ? $currentName : $label); ?></span >
+					><?php echo $escape($label); ?></span >
 				<?php endif; ?>
 				<small class = "file-upload__requirements"><?php echo $escape($types); ?>
 					, <?php echo $escape($maxSize); ?></small >
@@ -79,8 +90,21 @@ function renderFileUpload(array $config): void
 						class = "bi bi-upload"
 						aria-hidden = "true"
 					></i >
-					<?php echo $hasCurrent ? "Replace" : "Upload"; ?>
+					<span data-file-upload-button-text><?php echo $hasCurrent ? "Replace" : "Upload"; ?></span>
 				</button >
+				<?php if ( $allowDelete ): ?>
+					<button
+						type = "button"
+						class = "btn btn-outline-danger file-upload__delete"
+						data-file-upload-delete = "<?php echo $escape($deleteTarget); ?>"
+					>
+						<i
+							class = "bi bi-trash"
+							aria-hidden = "true"
+						></i >
+						Delete
+					</button >
+				<?php endif; ?>
 				<?php if ( $allowRemove ): ?>
 					<button
 						type = "submit"

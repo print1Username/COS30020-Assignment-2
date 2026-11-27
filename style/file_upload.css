@@ -103,7 +103,14 @@ a.file-upload__name:focus-visible {
     color: #fff;
 }
 
+.file-upload__visual a {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
 .file-upload__button i,
+.file-upload__delete i,
 .file-upload__remove i {
     margin-right: 6px;
 }

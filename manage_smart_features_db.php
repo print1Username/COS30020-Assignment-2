@@ -134,6 +134,9 @@ if ( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 			throw new RuntimeException("Enter a name and category within 50 characters; optional details must fit their fields.");
 		}
 
+		$removeImage = smartFeatureAdminPostValue("remove_image") === "1";
+		$removePdf = smartFeatureAdminPostValue("remove_pdf") === "1";
+
 		$imagePath = null;
 		$pdfPath = null;
 		if ( isset($_FILES["item_image"]) && is_array($_FILES["item_image"]) &&
@@ -174,10 +177,14 @@ if ( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 		if ( $imagePath !== null ) {
 			$sql .= ",item_image=?";
 			$values[] = $imagePath;
+		} elseif ( $removeImage ) {
+			$sql .= ",item_image=NULL";
 		}
 		if ( $pdfPath !== null ) {
 			$sql .= ",description_file=?";
 			$values[] = $pdfPath;
+		} elseif ( $removePdf ) {
+			$sql .= ",description_file=NULL";
 		}
 		$sql .= " WHERE id=? AND catalog_id IS NULL";
 		$values[] = $recordId;
@@ -186,15 +193,15 @@ if ( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 		$pdo -> commit();
 
 		$filesRemoved = true;
-		if ( $imagePath !== null ) {
+		if ( $imagePath !== null || $removeImage ) {
 			$filesRemoved = removeSmartFeatureAdminUpload($lockedSubmission["item_image"]) && $filesRemoved;
 		}
-		if ( $pdfPath !== null ) {
+		if ( $pdfPath !== null || $removePdf ) {
 			$filesRemoved = removeSmartFeatureAdminUpload($lockedSubmission["description_file"]) && $filesRemoved;
 		}
 		$message = $filesRemoved
 			? "Smart Feature updated."
-			: "Smart Feature updated, but a replaced upload could not be removed.";
+			: "Smart Feature updated, but a removed or replaced upload could not be deleted.";
 		adminRedirect("manage_smart_features.php?status=".$status, $message);
 	} catch ( PDOException $exception ) {
 		if ( $pdo -> inTransaction() ) $pdo -> rollBack();
