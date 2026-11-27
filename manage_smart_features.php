@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__."/manage_smart_features_db.php";
+require_once __DIR__."/file_upload.php";
 require_once __DIR__."/admin_table_actions.php";
 $formValue = static fn(string $key): string =>
 	is_string($form[$key] ?? null) ? $form[$key] : "";
@@ -20,6 +21,10 @@ $formValue = static fn(string $key): string =>
 		<link
 			rel = "stylesheet"
 			href = "style/admin_pagination.css?v=2"
+		>
+		<link
+			rel = "stylesheet"
+			href = "style/file_upload.css?v=<?= filemtime(__DIR__."/style/file_upload.css") ?>"
 		>
 		<link
 			rel = "stylesheet"
@@ -50,118 +55,180 @@ $formValue = static fn(string $key): string =>
 		<?php endif; ?>
 
 		<?php if ( $showEditForm && $submission !== null ): ?>
-			<section class = "admin-panel smart-feature-edit-panel">
-				<h2 class = "h4">Edit submission #<?= (int)$submission["id"] ?></h2 >
-				<form method = "post" enctype = "multipart/form-data">
-					<input type = "hidden" name = "token" value = "<?= adminEscape(adminToken()) ?>">
-					<input type = "hidden" name = "action" value = "edit">
-					<input type = "hidden" name = "id" value = "<?= (int)$submission["id"] ?>">
-					<input type = "hidden" name = "status_filter" value = "<?= adminEscape($status) ?>">
-					<div class = "row g-3">
-						<div class = "col-md-6">
-							<label class = "form-label" for = "smart-feature-name">Game name</label >
-							<input
-								class = "form-control"
-								id = "smart-feature-name"
-								name = "item_name"
-								maxlength = "50"
-								value = "<?= adminEscape($formValue("item_name")) ?>"
-								required
-							>
-						</div >
-						<div class = "col-md-6">
-							<label class = "form-label" for = "smart-feature-category">Category</label >
-							<input
-								class = "form-control"
-								id = "smart-feature-category"
-								name = "item_category"
-								maxlength = "50"
-								value = "<?= adminEscape($formValue("item_category")) ?>"
-								required
-							>
-						</div >
-						<div class = "col-12">
-							<label class = "form-label" for = "smart-feature-description">Description</label >
-							<textarea
-								class = "form-control"
-								id = "smart-feature-description"
-								name = "item_description"
-								rows = "4"
-								maxlength = "65535"
-							><?= adminEscape($formValue("item_description")) ?></textarea >
-						</div >
-						<div class = "col-md-6">
-							<label class = "form-label" for = "smart-feature-players">Players</label >
-							<input
-								class = "form-control"
-								id = "smart-feature-players"
-								name = "players"
-								maxlength = "50"
-								value = "<?= adminEscape($formValue("players")) ?>"
-								placeholder = "e.g. 2-4 players"
-							>
-						</div >
-						<div class = "col-md-6">
-							<label class = "form-label" for = "smart-feature-duration">Duration</label >
-							<input
-								class = "form-control"
-								id = "smart-feature-duration"
-								name = "duration"
-								maxlength = "50"
-								value = "<?= adminEscape($formValue("duration")) ?>"
-								placeholder = "e.g. 30-60 minutes"
-							>
-						</div >
-						<div class = "col-md-6">
-							<label class = "form-label" for = "smart-feature-image">Replace image (optional)</label >
-							<input
-								class = "form-control"
-								type = "file"
-								id = "smart-feature-image"
-								name = "item_image"
-								accept = "image/jpeg,image/png"
-							>
-							<?php $imagePreview = smartFeatureAdminAsset($submission["item_image"], "image"); ?>
-							<?php if ( $imagePreview !== null ): ?>
-								<p class = "smart-feature-current-file">
-									Current image:
-									<a href = "<?= adminEscape($imagePreview) ?>" target = "_blank" rel = "noopener">
-										<?= adminEscape(basename($imagePreview)) ?>
-									</a >
-								</p >
-							<?php else: ?>
-								<p class = "smart-feature-current-file">No image currently available.</p >
-							<?php endif; ?>
-						</div >
-						<div class = "col-md-6">
-							<label class = "form-label" for = "smart-feature-pdf">Replace PDF (optional)</label >
-							<input
-								class = "form-control"
-								type = "file"
-								id = "smart-feature-pdf"
-								name = "description_file"
-								accept = "application/pdf"
-							>
-							<?php $pdfPreview = smartFeatureAdminAsset($submission["description_file"], "pdf"); ?>
-							<?php if ( $pdfPreview !== null ): ?>
-								<p class = "smart-feature-current-file">
-									Current PDF:
-									<a href = "<?= adminEscape($pdfPreview) ?>" target = "_blank" rel = "noopener">
-										<?= adminEscape(basename($pdfPreview)) ?>
-									</a >
-								</p >
-							<?php else: ?>
-								<p class = "smart-feature-current-file">No PDF currently available.</p >
-							<?php endif; ?>
-						</div >
+			<section class = "admin-panel admin-disclosure mt-4 smart-feature-edit-panel">
+				<div class = "admin-disclosure-header">
+					<div >
+						<span class = "admin-disclosure-title">Edit submission #<?= (int)$submission["id"] ?></span >
+						<span class = "admin-disclosure-subtitle">Enter game details and submission attachments</span >
 					</div >
-					<div class = "smart-feature-edit-actions">
-						<button class = "btn admin-action" type = "submit">Save Changes</button >
+					<a
+						class = "smart-feature-edit-close"
+						href = "manage_smart_features.php?status=<?= adminEscape($status) ?>"
+						aria-label = "Close edit form"
+						title = "Close"
+					><i class = "bi bi-x-lg" aria-hidden = "true"></i ></a >
+				</div >
+				<form
+					method = "post"
+					enctype = "multipart/form-data"
+					class = "admin-disclosure-content"
+				>
+					<input
+						type = "hidden"
+						name = "token"
+						value = "<?= adminEscape(adminToken()) ?>"
+					>
+					<input
+						type = "hidden"
+						name = "action"
+						value = "edit"
+					>
+					<input
+						type = "hidden"
+						name = "id"
+						value = "<?= (int)$submission["id"] ?>"
+					>
+					<input
+						type = "hidden"
+						name = "status_filter"
+						value = "<?= adminEscape($status) ?>"
+					>
+					<div class = "admin-post-form-grid">
+						<section
+							class = "admin-post-form-section"
+							aria-labelledby = "basic-details-title"
+						>
+							<h3 id = "basic-details-title">Basic Details</h3 >
+							<div >
+								<label
+									class = "form-label"
+									for = "smart-feature-name"
+								>Game name</label >
+								<input
+									class = "form-control"
+									id = "smart-feature-name"
+									name = "item_name"
+									maxlength = "50"
+									value = "<?= adminEscape($formValue("item_name")) ?>"
+									required
+								>
+							</div >
+							<div >
+								<label
+									class = "form-label"
+									for = "smart-feature-category"
+								>Category</label >
+								<input
+									class = "form-control"
+									id = "smart-feature-category"
+									name = "item_category"
+									maxlength = "50"
+									value = "<?= adminEscape($formValue("item_category")) ?>"
+									required
+								>
+							</div >
+							<div >
+								<label
+									class = "form-label"
+									for = "smart-feature-players"
+								>Players</label >
+								<input
+									class = "form-control"
+									id = "smart-feature-players"
+									name = "players"
+									maxlength = "50"
+									value = "<?= adminEscape($formValue("players")) ?>"
+									placeholder = "e.g. 2-4 players"
+								>
+							</div >
+							<div >
+								<label
+									class = "form-label"
+									for = "smart-feature-duration"
+								>Duration</label >
+								<input
+									class = "form-control"
+									id = "smart-feature-duration"
+									name = "duration"
+									maxlength = "50"
+									value = "<?= adminEscape($formValue("duration")) ?>"
+									placeholder = "e.g. 30-60 minutes"
+								>
+							</div >
+						</section >
+						<section
+							class = "admin-post-form-section"
+							aria-labelledby = "content-attachments-title"
+						>
+							<h3 id = "content-attachments-title">Content &amp; Attachments</h3 >
+							<div >
+								<label
+									class = "form-label"
+									for = "smart-feature-description"
+								>Description</label >
+								<textarea
+									class = "form-control"
+									id = "smart-feature-description"
+									name = "item_description"
+									rows = "4"
+									maxlength = "65535"
+								><?= adminEscape($formValue("item_description")) ?></textarea >
+							</div >
+							<div >
+								<label
+									class = "form-label"
+									for = "smart-feature-image"
+								>Game image <span class = "text-muted">(optional)</span ></label >
+								<?php
+								$imagePreview = smartFeatureAdminAsset($submission["item_image"], "image");
+								renderFileUpload(
+									[
+										"id" => "smart-feature-image",
+										"name" => "item_image",
+										"label" => "Game Image",
+										"accept" => "image/jpeg,image/png",
+										"kind" => "image",
+										"types" => "JPG, JPEG and PNG images only",
+										"max_size" => "maximum 5MB",
+										"current_url" => $imagePreview ?? "",
+										"current_name" => $imagePreview !== null ? basename($imagePreview) : ""
+									]
+								);
+								?>
+							</div >
+							<div >
+								<label
+									class = "form-label"
+									for = "smart-feature-pdf"
+								>Description PDF <span class = "text-muted">(optional)</span ></label >
+								<?php
+								$pdfPreview = smartFeatureAdminAsset($submission["description_file"], "pdf");
+								renderFileUpload(
+									[
+										"id" => "smart-feature-pdf",
+										"name" => "description_file",
+										"label" => "PDF Description",
+										"accept" => "application/pdf",
+										"kind" => "file",
+										"types" => "PDF files only",
+										"max_size" => "maximum 7MB",
+										"current_url" => $pdfPreview ?? "",
+										"current_name" => $pdfPreview !== null ? basename($pdfPreview) : ""
+									]
+								);
+								?>
+							</div >
+						</section >
+					</div >
+					<div class = "admin-post-form-actions">
+						<button
+							class = "btn admin-action"
+							type = "submit"
+						>Save Changes</button >
 						<a
 							class = "btn btn-outline-secondary"
 							href = "manage_smart_features.php?status=<?= adminEscape($status) ?>"
-						>Cancel
-						</a >
+						>Cancel</a >
 					</div >
 				</form >
 			</section >
@@ -281,6 +348,11 @@ $formValue = static fn(string $key): string =>
 	<script
 		src = "components/admin_pagination.js?v=<?= filemtime(
 			__DIR__."/components/admin_pagination.js"
+		) ?>"
+	></script>
+	<script
+		src = "components/file_upload.js?v=<?= filemtime(
+			__DIR__."/components/file_upload.js"
 		) ?>"
 	></script>
 	</body >

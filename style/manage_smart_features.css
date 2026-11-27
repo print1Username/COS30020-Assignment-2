@@ -3,6 +3,60 @@
     margin-bottom: 1.5rem;
 }
 
+.smart-feature-edit-panel .admin-disclosure-header {
+    cursor: default;
+}
+
+.smart-feature-edit-panel .admin-disclosure-header::after {
+    display: none;
+}
+
+.smart-feature-edit-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: var(--admin-purple);
+    font-size: 1.15rem;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.smart-feature-edit-close:hover,
+.smart-feature-edit-close:focus-visible {
+    background-color: #f1ebf8;
+    color: var(--admin-purple-dark);
+}
+
+.smart-feature-edit-panel .admin-post-form-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.smart-feature-edit-panel .admin-action,
+.smart-feature-edit-panel .btn.admin-action {
+    background: var(--admin-purple);
+    border-color: var(--admin-purple);
+    color: var(--admin-white);
+}
+
+.smart-feature-edit-panel .admin-action:hover,
+.smart-feature-edit-panel .admin-action:focus-visible,
+.smart-feature-edit-panel .btn.admin-action:hover,
+.smart-feature-edit-panel .btn.admin-action:focus-visible {
+    background: var(--admin-purple-dark);
+    border-color: var(--admin-purple-dark);
+    color: var(--admin-white);
+}
+
+@media (max-width: 991.98px) {
+    .smart-feature-edit-panel .admin-post-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .smart-feature-current-file {
     margin: 0.5rem 0 0;
     color: var(--admin-muted);
