@@ -58,7 +58,10 @@
 						>Name or category
 						</label >
 						<div class = "input-group">
-							<span class = "input-group-text"><i class = "bi bi-search" aria-hidden = "true"></i></span>
+							<span class = "input-group-text"><i
+									class = "bi bi-search"
+									aria-hidden = "true"
+								></i ></span >
 							<input
 								id = "search"
 								name = "search"
@@ -73,7 +76,9 @@
 					<button
 						type = "submit"
 						class = "btn smart-feature-button smart-feature-button-secondary"
-					><i class = "bi bi-search" aria-hidden = "true"></i> Find Game
+					>
+						<i class = "bi bi-search" aria-hidden = "true"></i >
+						Find Game
 					</button >
 				</form >
 				<section class = "smart-feature-panel smart-feature-recommendation">
@@ -85,24 +90,71 @@
 							<div class = "col-sm-6">
 								<label class = "form-label" for = "player-count">Players</label >
 								<div class = "input-group">
-									<span class = "input-group-text"><i class = "bi bi-people" aria-hidden = "true"></i></span>
-									<input class = "form-control" id = "player-count" name = "player_count" type = "number" min = "1" max = "99" required value = "<?php echo smartFeatureEscape($recommendationPlayers); ?>" placeholder = "e.g. 4">
+									<span class = "input-group-text"><i
+											class = "bi bi-people"
+											aria-hidden = "true"
+										></i ></span >
+									<input
+										class = "form-control"
+										id = "player-count"
+										name = "player_count"
+										type = "number"
+										min = "1"
+										max = "99"
+										required
+										value = "<?php echo smartFeatureEscape($recommendationPlayers); ?>"
+										placeholder = "e.g. 4"
+									>
 								</div >
 							</div >
 							<div class = "col-sm-6">
 								<label class = "form-label" for = "max-duration">Maximum playing time (minutes)</label >
 								<div class = "input-group">
-									<span class = "input-group-text"><i class = "bi bi-clock" aria-hidden = "true"></i></span>
-									<input class = "form-control" id = "max-duration" name = "max_duration" type = "number" min = "1" max = "999" required value = "<?php echo smartFeatureEscape($recommendationDuration); ?>" placeholder = "e.g. 60">
+									<span class = "input-group-text"><i class = "bi bi-clock" aria-hidden = "true"></i ></span >
+									<input
+										class = "form-control"
+										id = "max-duration"
+										name = "max_duration"
+										type = "number"
+										min = "1"
+										max = "999"
+										required
+										value = "<?php echo smartFeatureEscape($recommendationDuration); ?>"
+										placeholder = "e.g. 60"
+									>
 								</div >
 							</div >
 							<fieldset class = "col-12 smart-feature-duration-options">
 								<legend class = "form-label fs-6">Common durations</legend >
 								<div class = "smart-feature-quick-options">
-									<button class = "smart-feature-quick-option" type = "button" data-duration = "30" aria-pressed = "false">30 min</button >
-									<button class = "smart-feature-quick-option" type = "button" data-duration = "60" aria-pressed = "false">60 min</button >
-									<button class = "smart-feature-quick-option" type = "button" data-duration = "90" aria-pressed = "false">90 min</button >
-									<button class = "smart-feature-quick-option" type = "button" data-duration = "120" aria-pressed = "false">120 min</button >
+									<button
+										class = "smart-feature-quick-option"
+										type = "button"
+										data-duration = "30"
+										aria-pressed = "false"
+									>30 min
+									</button >
+									<button
+										class = "smart-feature-quick-option"
+										type = "button"
+										data-duration = "60"
+										aria-pressed = "false"
+									>60 min
+									</button >
+									<button
+										class = "smart-feature-quick-option"
+										type = "button"
+										data-duration = "90"
+										aria-pressed = "false"
+									>90 min
+									</button >
+									<button
+										class = "smart-feature-quick-option"
+										type = "button"
+										data-duration = "120"
+										aria-pressed = "false"
+									>120 min
+									</button >
 								</div >
 							</fieldset >
 							<fieldset class = "col-12">
@@ -110,31 +162,66 @@
 								<div class = "smart-feature-preference-options">
 									<?php foreach ( $availablePreferences as $preference ): ?>
 										<div class = "smart-feature-preference-option">
-											<input class = "smart-feature-preference-input" type = "checkbox" id = "preference-<?php echo smartFeatureEscape(strtolower(str_replace(' ', '-', $preference))); ?>" name = "preferences[]" value = "<?php echo smartFeatureEscape($preference); ?>" <?php echo in_array($preference, $selectedPreferences, true) ? 'checked' : ''; ?>>
-											<label class = "smart-feature-preference-chip" for = "preference-<?php echo smartFeatureEscape(strtolower(str_replace(' ', '-', $preference))); ?>"><i class = "bi bi-check2" aria-hidden = "true"></i><?php echo smartFeatureEscape($preference); ?></label >
+											<input
+												class = "smart-feature-preference-input"
+												type = "checkbox"
+												id = "preference-<?php echo smartFeatureEscape(
+													strtolower(str_replace(' ', '-', $preference))
+												); ?>"
+												name = "preferences[]"
+												value = "<?php echo smartFeatureEscape(
+													$preference
+												); ?>" <?php echo in_array(
+												$preference, $selectedPreferences, true
+											) ? 'checked' : ''; ?>>
+											<label
+												class = "smart-feature-preference-chip"
+												for = "preference-<?php echo smartFeatureEscape(
+													strtolower(str_replace(' ', '-', $preference))
+												); ?>"
+											>
+												<i
+													class = "bi bi-check2"
+													aria-hidden = "true"
+												></i ><?php echo smartFeatureEscape($preference); ?></label >
 										</div >
 									<?php endforeach; ?>
 								</div >
 							</fieldset >
 						</div >
-						<button class = "btn smart-feature-button smart-feature-recommend-button" type = "submit"><i class = "bi bi-stars" aria-hidden = "true"></i> Recommend Games</button >
+						<button class = "btn smart-feature-button smart-feature-recommend-button" type = "submit">
+							<i class = "bi bi-stars" aria-hidden = "true"></i >
+							Recommend Games
+						</button >
 					</form >
 				</section >
 				<?php if ( isset($_GET['recommend']) ): ?>
 					<?php if ( $recommendationError !== '' ): ?>
-						<p class = "smart-feature-message" role = "status"><?php echo smartFeatureEscape($recommendationError); ?></p >
+						<p class = "smart-feature-message" role = "status"><?php echo smartFeatureEscape(
+								$recommendationError
+							); ?></p >
 					<?php elseif ( !$recommendations ): ?>
-						<p class = "smart-feature-message" role = "status">No approved catalogue games match these preferences. Try a longer playing time or fewer category preferences.</p >
+						<p
+							class = "smart-feature-message"
+							role = "status"
+						>No approved catalogue games match these preferences. Try a longer playing time or fewer category preferences.
+						</p >
 					<?php else: ?>
 						<section class = "smart-feature-recommendation-results" aria-label = "Recommended board games">
 							<h2 >Recommended Games</h2 >
 							<div class = "smart-feature-recommendation-grid">
 								<?php foreach ( $recommendations as $recommendation ): ?>
 									<article class = "smart-feature-recommendation-card">
-										<?php if ( $recommendation['image_url'] ): ?><img src = "<?php echo smartFeatureEscape($recommendation['image_url']); ?>" alt = "<?php echo smartFeatureEscape($recommendation['item_name']); ?>"><?php endif; ?>
+										<?php if ( $recommendation['image_url'] ): ?>
+											<img src = "<?php echo smartFeatureEscape($recommendation['image_url']); ?>"
+											alt = "<?php echo smartFeatureEscape(
+												$recommendation['item_name']
+											); ?>"><?php endif; ?>
 										<h3 ><?php echo smartFeatureEscape($recommendation['item_name']); ?></h3 >
 										<p ><?php echo smartFeatureEscape($recommendation['item_category']); ?></p >
-										<p ><?php echo smartFeatureEscape($recommendation['players']); ?> · <?php echo smartFeatureEscape($recommendation['duration']); ?></p >
+										<p ><?php echo smartFeatureEscape(
+												$recommendation['players']
+											); ?> · <?php echo smartFeatureEscape($recommendation['duration']); ?></p >
 									</article >
 								<?php endforeach; ?>
 							</div >
@@ -166,7 +253,9 @@
 								<p ><?php echo smartFeatureEscape($result['item_description']); ?></p >
 							<?php endif; ?>
 							<?php if ( !empty($result['players']) && !empty($result['duration']) ): ?>
-								<p ><?php echo smartFeatureEscape($result['players']); ?> · <?php echo smartFeatureEscape($result['duration']); ?></p >
+								<p ><?php echo smartFeatureEscape(
+										$result['players']
+									); ?> · <?php echo smartFeatureEscape($result['duration']); ?></p >
 							<?php endif; ?>
 							<?php if ( $pdf = smartFeatureAsset($result["description_file"]) ): ?>
 								<a
@@ -182,35 +271,38 @@
 					</article >
 				<?php endif; ?>
 				<p class = "smart-feature-contribute-link">
-					<a href = "smart_feature_add.php"><i class = "bi bi-plus-circle" aria-hidden = "true"></i> Contribute a Board Game</a >
+					<a href = "smart_feature_add.php">
+						<i class = "bi bi-plus-circle" aria-hidden = "true"></i >
+						Contribute a Board Game
+					</a >
 				</p >
 			</div >
 		</section >
 	</main >
-	<script>
-		const durationInput = document.getElementById('max-duration');
-		const durationOptions = document.querySelectorAll('.smart-feature-quick-option');
+	<script >
+        const durationInput = document.getElementById( 'max-duration' );
+        const durationOptions = document.querySelectorAll( '.smart-feature-quick-option' );
 
-		if (durationInput instanceof HTMLInputElement) {
-			const updateDurationSelection = () => {
-				durationOptions.forEach((option) => {
-					const selected = option.dataset.duration === durationInput.value;
-					option.setAttribute('aria-pressed', String(selected));
-				});
-			};
+        if ( durationInput instanceof HTMLInputElement ) {
+            const updateDurationSelection = () => {
+                durationOptions.forEach( ( option ) => {
+                    const selected = option.dataset.duration === durationInput.value;
+                    option.setAttribute( 'aria-pressed', String( selected ) );
+                } );
+            };
 
-			durationOptions.forEach((option) => {
-				option.addEventListener('click', () => {
-					if (option.dataset.duration) {
-						durationInput.value = option.dataset.duration;
-						updateDurationSelection();
-					}
-				});
-			});
+            durationOptions.forEach( ( option ) => {
+                option.addEventListener( 'click', () => {
+                    if ( option.dataset.duration ) {
+                        durationInput.value = option.dataset.duration;
+                        updateDurationSelection();
+                    }
+                } );
+            } );
 
-			durationInput.addEventListener('input', updateDurationSelection);
-			updateDurationSelection();
-		}
-	</script>
+            durationInput.addEventListener( 'input', updateDurationSelection );
+            updateDurationSelection();
+        }
+	</script >
 	</body >
 </html >

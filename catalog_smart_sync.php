@@ -24,9 +24,11 @@ function synchronizeCatalogSmartFeature(PDO $pdo): void
 		}
 		$categories = json_decode($catalogue["categories"], true);
 		$categories = is_array($categories) ? $categories : [];
-		$upsert -> execute([
-			$catalogue["id"], $catalogue["name"], implode(", ", $categories), $catalogue["image"],
-			$catalogue["description"], $catalogue["players"], $catalogue["duration"], $catalogue["status"]
-		]);
+		$upsert -> execute(
+			[
+				$catalogue["id"], $catalogue["name"], implode(", ", $categories), $catalogue["image"],
+				$catalogue["description"], $catalogue["players"], $catalogue["duration"], $catalogue["status"]
+			]
+		);
 	}
 }

@@ -45,7 +45,9 @@ try {
 		"SELECT constraint_name FROM information_schema.table_constraints WHERE table_schema = DATABASE() AND table_name = 'smart_feature_table' AND constraint_type = 'FOREIGN KEY'"
 	) -> fetchAll(PDO::FETCH_COLUMN);
 	if ( !in_array("fk_smart_feature_catalog", $smartForeignKeys, true) ) {
-		$pdo -> exec("ALTER TABLE smart_feature_table ADD CONSTRAINT fk_smart_feature_catalog FOREIGN KEY (catalog_id) REFERENCES catalog_info(id) ON DELETE CASCADE");
+		$pdo -> exec(
+			"ALTER TABLE smart_feature_table ADD CONSTRAINT fk_smart_feature_catalog FOREIGN KEY (catalog_id) REFERENCES catalog_info(id) ON DELETE CASCADE"
+		);
 	}
 	require_once __DIR__."/catalog_smart_sync.php";
 	synchronizeCatalogSmartFeature($pdo);

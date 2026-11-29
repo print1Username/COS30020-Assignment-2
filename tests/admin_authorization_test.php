@@ -21,7 +21,7 @@ final class AdminAuthorizationTestStatement extends PDOStatement
 
 	public function fetchColumn(int $column = 0): mixed
 	{
-		return match ( $this -> case ) {
+		return match ($this -> case) {
 			"existing-admin" => "admin",
 			"admin-demotion" => "user",
 			default => false
@@ -65,22 +65,24 @@ if ( ($argv[1] ?? "") === "--case" ) {
 	$pdo = new AdminAuthorizationTestPdo($case);
 	require_once __DIR__."/../auth.php";
 	$returned = false;
-	register_shutdown_function(static function () use (&$returned, $case, $pdo): void {
-		$sessionActive = session_status() === PHP_SESSION_ACTIVE;
-		$sessionEmpty = ($_SESSION ?? []) === [];
-		$authorized = $case === "existing-admin";
-		$passed = $returned === $authorized &&
-			$pdo -> prepareCount === ($case === "unauthorized-after-invalidation" ? 0 : 1);
-		if ( $case === "existing-admin" ) {
-			$passed = $passed && $sessionActive && ($_SESSION["type"] ?? null) === "admin";
-		} elseif ( $case === "unauthorized-after-invalidation" ) {
-			$passed = $passed && $sessionActive && $sessionEmpty;
-		} else {
-			$passed = $passed && !$sessionActive && $sessionEmpty;
+	register_shutdown_function(
+		static function() use (&$returned, $case, $pdo): void {
+			$sessionActive = session_status() === PHP_SESSION_ACTIVE;
+			$sessionEmpty = ($_SESSION ?? []) === [];
+			$authorized = $case === "existing-admin";
+			$passed = $returned === $authorized &&
+				$pdo -> prepareCount === ($case === "unauthorized-after-invalidation" ? 0 : 1);
+			if ( $case === "existing-admin" ) {
+				$passed = $passed && $sessionActive && ($_SESSION["type"] ?? null) === "admin";
+			} elseif ( $case === "unauthorized-after-invalidation" ) {
+				$passed = $passed && $sessionActive && $sessionEmpty;
+			} else {
+				$passed = $passed && !$sessionActive && $sessionEmpty;
+			}
+			if ( $sessionActive ) session_abort();
+			echo $passed ? "PASS" : "FAIL";
 		}
-		if ( $sessionActive ) session_abort();
-		echo $passed ? "PASS" : "FAIL";
-	});
+	);
 
 	requireAdmin();
 	$returned = true;

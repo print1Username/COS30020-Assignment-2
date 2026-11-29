@@ -4,7 +4,7 @@ require_once __DIR__."/upload_helpers.php";
 
 function smartFeatureAdminAsset(?string $path, string $type): ?string
 {
-	$pattern = match ( $type ) {
+	$pattern = match ($type) {
 		"image" => '~^(?:img|smart_feature_images)/[a-zA-Z0-9._/-]+$~',
 		"pdf" => '~^smart_feature_description/[a-zA-Z0-9._/-]+$~',
 		default => null
@@ -18,13 +18,13 @@ function removeSmartFeatureAdminUpload(?string $path): bool
 {
 	if ( $path === null ) return true;
 	$isImageUpload = preg_match(
-		'~^smart_feature_images/[a-f0-9]{32}\.(?:jpg|jpeg|png)$~i',
-		$path
-	) === 1;
+			'~^smart_feature_images/[a-f0-9]{32}\.(?:jpg|jpeg|png)$~i',
+			$path
+		) === 1;
 	$isPdfUpload = preg_match(
-		'~^smart_feature_description/[a-f0-9]{32}\.pdf$~i',
-		$path
-	) === 1;
+			'~^smart_feature_description/[a-f0-9]{32}\.pdf$~i',
+			$path
+		) === 1;
 	if ( !$isImageUpload && !$isPdfUpload ) return true;
 	$absolutePath = __DIR__."/".$path;
 	if ( !is_file($absolutePath) ) return true;
@@ -85,7 +85,9 @@ if ( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 			);
 			$update -> execute([ $action, $recordId, $action ]);
 			if ( $update -> rowCount() !== 1 ) {
-				throw new RuntimeException("The submission status is already set or the record is no longer available.");
+				throw new RuntimeException(
+					"The submission status is already set or the record is no longer available."
+				);
 			}
 			adminRedirect(
 				"manage_smart_features.php?status=".$action,
@@ -131,7 +133,9 @@ if ( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 		if ( $itemName === "" || strlen($itemName) > 50 ||
 			$itemCategory === "" || strlen($itemCategory) > 50 ||
 			strlen($itemDescription) > 65535 || strlen($players) > 50 || strlen($duration) > 50 ) {
-			throw new RuntimeException("Enter a name and category within 50 characters; optional details must fit their fields.");
+			throw new RuntimeException(
+				"Enter a name and category within 50 characters; optional details must fit their fields."
+			);
 		}
 
 		$removeImage = smartFeatureAdminPostValue("remove_image") === "1";

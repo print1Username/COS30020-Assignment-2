@@ -9,6 +9,5 @@ CREATE TABLE IF NOT EXISTS smart_feature_table (
 	item_description TEXT NULL,
 	players VARCHAR(50) NULL,
 	duration VARCHAR(50) NULL,
-	CONSTRAINT fk_smart_feature_catalog
-		FOREIGN KEY (catalog_id) REFERENCES catalog_info(id) ON DELETE CASCADE
+	CONSTRAINT fk_smart_feature_catalog FOREIGN KEY ( catalog_id ) REFERENCES catalog_info( id ) ON DELETE CASCADE
 ) ENGINE = InnoDB;

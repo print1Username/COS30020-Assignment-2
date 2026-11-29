@@ -19,7 +19,7 @@ function smartFeatureAsset(?string $path): ?string
 	if ( $path === null || !preg_match(
 			'~^(?:img|smart_feature_images|smart_feature_description)/[a-zA-Z0-9._/-]+$~',
 			$path
-	) || str_contains($path, "..") || !is_file(__DIR__."/".$path) ) return null;
+		) || str_contains($path, "..") || !is_file(__DIR__."/".$path) ) return null;
 	return $path;
 }
 
@@ -69,12 +69,19 @@ $search = substr($search, 0, 50);
 $result = null;
 if ( $search !== "" ) {
 	$searchLower = strtolower($search);
-	$matches = array_values(array_filter($items, static function (array $item) use ($searchLower): bool {
-		return str_contains(strtolower($item["item_name"]), $searchLower) ||
-			str_contains(strtolower(implode(" ", $item["categories"])), $searchLower);
-	}));
-	usort($matches, static fn(array $first, array $second): int =>
-		($first["item_name"] === $search ? 0 : 1) <=> ($second["item_name"] === $search ? 0 : 1) ?: strcmp($first["item_name"], $second["item_name"])
+	$matches = array_values(
+		array_filter(
+			$items, static function(array $item) use ($searchLower): bool {
+			return str_contains(strtolower($item["item_name"]), $searchLower) ||
+				str_contains(strtolower(implode(" ", $item["categories"])), $searchLower);
+		}
+		)
+	);
+	usort(
+		$matches, static fn(array $first, array $second
+	): int => ($first["item_name"] === $search ? 0 : 1) <=> ($second["item_name"] === $search ? 0 : 1) ?: strcmp(
+		$first["item_name"], $second["item_name"]
+	)
 	);
 	$result = $matches[0] ?? null;
 }
@@ -106,8 +113,11 @@ if ( isset($_GET["recommend"]) ) {
 			$item["preference_score"] = count(array_intersect($selectedPreferences, $item["categories"]));
 			$recommendations[] = $item;
 		}
-		usort($recommendations, static fn(array $first, array $second): int =>
-			$second["preference_score"] <=> $first["preference_score"] ?: strcmp($first["item_name"], $second["item_name"])
+		usort(
+			$recommendations, static fn(array $first, array $second
+		): int => $second["preference_score"] <=> $first["preference_score"] ?: strcmp(
+			$first["item_name"], $second["item_name"]
+		)
 		);
 	}
 }

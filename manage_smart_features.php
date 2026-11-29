@@ -2,8 +2,7 @@
 require_once __DIR__."/manage_smart_features_db.php";
 require_once __DIR__."/file_upload.php";
 require_once __DIR__."/admin_table_actions.php";
-$formValue = static fn(string $key): string =>
-	is_string($form[$key] ?? null) ? $form[$key] : "";
+$formValue = static fn(string $key): string => is_string($form[$key] ?? null) ? $form[$key] : "";
 ?>
 <!DOCTYPE html>
 <html lang = "en">
@@ -66,7 +65,9 @@ $formValue = static fn(string $key): string =>
 						href = "manage_smart_features.php?status=<?= adminEscape($status) ?>"
 						aria-label = "Close edit form"
 						title = "Close"
-					><i class = "bi bi-x-lg" aria-hidden = "true"></i ></a >
+					>
+						<i class = "bi bi-x-lg" aria-hidden = "true"></i >
+					</a >
 				</div >
 				<form
 					method = "post"
@@ -115,7 +116,8 @@ $formValue = static fn(string $key): string =>
 								<label
 									class = "form-label"
 									for = "smart-feature-name"
-								>Game name</label >
+								>Game name
+								</label >
 								<input
 									class = "form-control"
 									id = "smart-feature-name"
@@ -129,7 +131,8 @@ $formValue = static fn(string $key): string =>
 								<label
 									class = "form-label"
 									for = "smart-feature-category"
-								>Category</label >
+								>Category
+								</label >
 								<input
 									class = "form-control"
 									id = "smart-feature-category"
@@ -143,7 +146,8 @@ $formValue = static fn(string $key): string =>
 								<label
 									class = "form-label"
 									for = "smart-feature-players"
-								>Players</label >
+								>Players
+								</label >
 								<input
 									class = "form-control"
 									id = "smart-feature-players"
@@ -157,7 +161,8 @@ $formValue = static fn(string $key): string =>
 								<label
 									class = "form-label"
 									for = "smart-feature-duration"
-								>Duration</label >
+								>Duration
+								</label >
 								<input
 									class = "form-control"
 									id = "smart-feature-duration"
@@ -177,7 +182,8 @@ $formValue = static fn(string $key): string =>
 								<label
 									class = "form-label"
 									for = "smart-feature-description"
-								>Description</label >
+								>Description
+								</label >
 								<textarea
 									class = "form-control"
 									id = "smart-feature-description"
@@ -190,7 +196,9 @@ $formValue = static fn(string $key): string =>
 								<label
 									class = "form-label"
 									for = "smart-feature-image"
-								>Game image <span class = "text-muted">(optional)</span ></label >
+								>Game image
+									<span class = "text-muted">(optional)</span >
+								</label >
 								<?php
 								$imagePreview = ($_POST["remove_image"] ?? "0") === "1"
 									? null
@@ -216,7 +224,9 @@ $formValue = static fn(string $key): string =>
 								<label
 									class = "form-label"
 									for = "smart-feature-pdf"
-								>Description PDF <span class = "text-muted">(optional)</span ></label >
+								>Description PDF
+									<span class = "text-muted">(optional)</span >
+								</label >
 								<?php
 								$pdfPreview = ($_POST["remove_pdf"] ?? "0") === "1"
 									? null
@@ -244,18 +254,23 @@ $formValue = static fn(string $key): string =>
 						<button
 							class = "btn admin-action"
 							type = "submit"
-						>Save Changes</button >
+						>Save Changes
+						</button >
 						<a
 							class = "btn btn-outline-secondary"
 							href = "manage_smart_features.php?status=<?= adminEscape($status) ?>"
-						>Cancel</a >
+						>Cancel
+						</a >
 					</div >
 				</form >
 			</section >
 		<?php endif; ?>
 
 		<section class = "admin-panel smart-feature-submissions" aria-labelledby = "smart-feature-submissions-heading">
-			<h2 id = "smart-feature-submissions-heading" class = "h4"><?= adminEscape(ucfirst($status)) ?> submissions</h2 >
+			<h2 id = "smart-feature-submissions-heading" class = "h4"><?= adminEscape(
+					ucfirst($status)
+				) ?> submissions
+			</h2 >
 			<?php if ( !$smartFeatureSubmissions ): ?>
 				<p class = "mb-0">No <?= adminEscape($status) ?> Smart Feature submissions.</p >
 			<?php else: ?>
@@ -276,104 +291,116 @@ $formValue = static fn(string $key): string =>
 							data-admin-pagination = "smart-features-pagination"
 							data-admin-page-size = "5"
 						>
-					<?php foreach ( $smartFeatureSubmissions as $entry ): ?>
-						<?php
-						$image = smartFeatureAdminAsset($entry["item_image"], "image");
-						$pdf = smartFeatureAdminAsset($entry["description_file"], "pdf");
-						$badgeClass = match ( $entry["status"] ) {
-							"approved" => "text-bg-success",
-							"rejected" => "text-bg-danger",
-							default => "text-bg-warning"
-						};
-						?>
-						<tr >
-							<td ><?= (int)$entry["id"] ?></td >
-							<td class = "smart-feature-table-feature">
-								<strong ><?= adminEscape($entry["item_name"]) ?></strong >
-								<div class = "smart-feature-table-meta">
-									<span class = "badge text-bg-light"><?= adminEscape($entry["item_category"]) ?></span >
-									<span class = "badge <?= $badgeClass ?>"><?= adminEscape(ucfirst($entry["status"])) ?></span >
-								</div >
-							</td >
-							<td >
-								<div class = "smart-feature-table-description">
-									<?= $entry["item_description"] !== null && $entry["item_description"] !== ""
-										? nl2br(adminEscape($entry["item_description"]))
-										: '<span class="text-secondary">No description provided.</span>' ?>
-								</div >
-							</td >
-							<td ><?= adminEscape($entry["players"] ?: "—") ?></td >
-							<td ><?= adminEscape($entry["duration"] ?: "—") ?></td >
-							<td >
-								<div class = "smart-feature-table-attachments">
-									<?php if ( $image !== null ): ?>
+						<?php foreach ( $smartFeatureSubmissions as $entry ): ?>
+							<?php
+							$image = smartFeatureAdminAsset($entry["item_image"], "image");
+							$pdf = smartFeatureAdminAsset($entry["description_file"], "pdf");
+							$badgeClass = match ($entry["status"]) {
+								"approved" => "text-bg-success",
+								"rejected" => "text-bg-danger",
+								default => "text-bg-warning"
+							};
+							?>
+							<tr >
+								<td ><?= (int)$entry["id"] ?></td >
+								<td class = "smart-feature-table-feature">
+									<strong ><?= adminEscape($entry["item_name"]) ?></strong >
+									<div class = "smart-feature-table-meta">
+										<span class = "badge text-bg-light"><?= adminEscape(
+												$entry["item_category"]
+											) ?></span >
+										<span class = "badge <?= $badgeClass ?>"><?= adminEscape(
+												ucfirst($entry["status"])
+											) ?></span >
+									</div >
+								</td >
+								<td >
+									<div class = "smart-feature-table-description">
+										<?= $entry["item_description"] !== null && $entry["item_description"] !== ""
+											? nl2br(adminEscape($entry["item_description"]))
+											: '<span class="text-secondary">No description provided.</span>' ?>
+									</div >
+								</td >
+								<td ><?= adminEscape($entry["players"] ?: "—") ?></td >
+								<td ><?= adminEscape($entry["duration"] ?: "—") ?></td >
+								<td >
+									<div class = "smart-feature-table-attachments">
+										<?php if ( $image !== null ): ?>
+											<a
+												class = "btn btn-sm btn-outline-secondary"
+												href = "<?= adminEscape($image) ?>"
+												target = "_blank"
+												rel = "noopener"
+												aria-label = "Open image for <?= adminEscape($entry["item_name"]) ?>"
+											>
+												<i class = "bi bi-image" aria-hidden = "true"></i >
+												Image
+											</a >
+										<?php endif; ?>
+										<?php if ( $pdf !== null ): ?>
+											<a
+												class = "btn btn-sm btn-outline-secondary"
+												href = "<?= adminEscape($pdf) ?>"
+												target = "_blank"
+												rel = "noopener"
+												aria-label = "Open PDF description for <?= adminEscape(
+													$entry["item_name"]
+												) ?>"
+											>
+												<i class = "bi bi-file-earmark-pdf" aria-hidden = "true"></i >
+												PDF
+											</a >
+										<?php endif; ?>
+										<?php if ( $image === null && $pdf === null ): ?>
+											<span class = "text-secondary">None</span >
+										<?php endif; ?>
+									</div >
+								</td >
+								<td >
+									<div class = "admin-actions admin-post-actions smart-feature-table-actions">
 										<a
-											class = "btn btn-sm btn-outline-secondary"
-											href = "<?= adminEscape($image) ?>"
-											target = "_blank"
-											rel = "noopener"
-											aria-label = "Open image for <?= adminEscape($entry["item_name"]) ?>"
-										><i class = "bi bi-image" aria-hidden = "true"></i> Image
+											class = "btn btn-sm btn-outline-primary"
+											href = "manage_smart_features.php?status=<?= adminEscape(
+												$status
+											) ?>&amp;edit=<?= (int)$entry["id"] ?>"
+										>Edit
 										</a >
-									<?php endif; ?>
-									<?php if ( $pdf !== null ): ?>
-										<a
-											class = "btn btn-sm btn-outline-secondary"
-											href = "<?= adminEscape($pdf) ?>"
-											target = "_blank"
-											rel = "noopener"
-											aria-label = "Open PDF description for <?= adminEscape($entry["item_name"]) ?>"
-										><i class = "bi bi-file-earmark-pdf" aria-hidden = "true"></i> PDF
-										</a >
-									<?php endif; ?>
-									<?php if ( $image === null && $pdf === null ): ?>
-										<span class = "text-secondary">None</span >
-									<?php endif; ?>
-								</div >
-							</td >
-							<td >
-								<div class = "admin-actions admin-post-actions smart-feature-table-actions">
-									<a
-										class = "btn btn-sm btn-outline-primary"
-										href = "manage_smart_features.php?status=<?= adminEscape($status) ?>&amp;edit=<?= (int)$entry["id"] ?>"
-									>Edit
-									</a >
-									<?php adminTableActions(
-										"review",
-										[ "id" => $entry["id"], "status" => $entry["status"], "subject" => $entry["item_name"] ]
-									); ?>
-									<?php adminTableActions(
-										"delete_only",
-										[
-											"confirm" => "Delete this user-submitted Smart Feature?",
-											"delete_action" => "delete",
-											"id_field" => "id",
-											"id" => $entry["id"]
-										]
-									); ?>
-								</div >
-							</td >
-						</tr >
-					<?php endforeach; ?>
+										<?php adminTableActions(
+											"review",
+											[ "id" => $entry["id"], "status" => $entry["status"], "subject" => $entry["item_name"] ]
+										); ?>
+										<?php adminTableActions(
+											"delete_only",
+											[
+												"confirm" => "Delete this user-submitted Smart Feature?",
+												"delete_action" => "delete",
+												"id_field" => "id",
+												"id" => $entry["id"]
+											]
+										); ?>
+									</div >
+								</td >
+							</tr >
+						<?php endforeach; ?>
 						</tbody >
 					</table >
 				</div >
 				<nav class = "admin-pagination" aria-label = "Smart feature submissions pagination">
-					<ul id = "smart-features-pagination" class = "pagination justify-content-center mb-0"></ul>
-				</nav>
+					<ul id = "smart-features-pagination" class = "pagination justify-content-center mb-0"></ul >
+				</nav >
 			<?php endif; ?>
 		</section >
 	</main >
-	<script src = "components/pagination.js?v=<?= filemtime(__DIR__."/components/pagination.js") ?>"></script>
+	<script src = "components/pagination.js?v=<?= filemtime(__DIR__."/components/pagination.js") ?>"></script >
 	<script
 		src = "components/admin_pagination.js?v=<?= filemtime(
 			__DIR__."/components/admin_pagination.js"
 		) ?>"
-	></script>
+	></script >
 	<script
 		src = "components/file_upload.js?v=<?= filemtime(
 			__DIR__."/components/file_upload.js"
 		) ?>"
-	></script>
+	></script >
 	</body >
 </html >

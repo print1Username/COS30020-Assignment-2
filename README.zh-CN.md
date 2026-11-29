@@ -10,7 +10,8 @@
 
 ## 功能
 
-- **身份验证**：邮箱与密码登录，密码使用 `password_hash` / `password_verify` 加密，登录时重新生成 Session，并按角色（`user` / `admin`）控制访问。
+- **身份验证**：邮箱与密码登录，密码使用 `password_hash` / `password_verify` 加密，登录时重新生成 Session，并按角色（`user` /
+  `admin`）控制访问。
 - **桌游目录**：浏览桌游、查看详情，并可在管理后台维护条目。
 - **Smart Feature（智能功能条目）**：关联目录条目的游戏条目，可附带 PDF 说明。
 - **活动**：浏览活动并报名。
@@ -20,27 +21,27 @@
 
 ## 项目结构（概览）
 
-| 路径 | 用途 |
-| --- | --- |
-| `index.php`、`login.php`、`main_menu.php`、`main_menu_admin.php` | 入口页面与菜单 |
-| `*_db.php` | 各功能的数据库操作 |
-| `db_connect.php` | 连接 MySQL，首次运行时自动创建数据库和数据表 |
-| `db_setup.php` | 写入默认数据（仅在初始化时使用） |
-| `reformat_db.php` | **破坏性**重置脚本，需手动在命令行运行（见下文） |
-| `auth.php` | Session 检查，包含 `requireUser()` 与 `requireAdmin()` |
-| `database/*.sql` | 数据表结构文件 |
-| `data/*.json` | 种子数据（账户、目录、活动、社区） |
-| `tests/admin_authorization_test.php` | 管理员权限测试脚本 |
-| `style/`、`components/`、`img/` | 前端 CSS、JavaScript 与静态图片 |
-| `profile_images/`、`community_images/`、`smart_feature_images/`、`smart_feature_description/` | 上传文件与示例文件 |
+| 路径                                                                                          | 用途                                                   |
+|-----------------------------------------------------------------------------------------------|--------------------------------------------------------|
+| `index.php`、`login.php`、`main_menu.php`、`main_menu_admin.php`                              | 入口页面与菜单                                         |
+| `*_db.php`                                                                                    | 各功能的数据库操作                                     |
+| `db_connect.php`                                                                              | 连接 MySQL，首次运行时自动创建数据库和数据表           |
+| `db_setup.php`                                                                                | 写入默认数据（仅在初始化时使用）                       |
+| `reformat_db.php`                                                                             | **破坏性**重置脚本，需手动在命令行运行（见下文）       |
+| `auth.php`                                                                                    | Session 检查，包含 `requireUser()` 与 `requireAdmin()` |
+| `database/*.sql`                                                                              | 数据表结构文件                                         |
+| `data/*.json`                                                                                 | 种子数据（账户、目录、活动、社区）                     |
+| `tests/admin_authorization_test.php`                                                          | 管理员权限测试脚本                                     |
+| `style/`、`components/`、`img/`                                                               | 前端 CSS、JavaScript 与静态图片                        |
+| `profile_images/`、`community_images/`、`smart_feature_images/`、`smart_feature_description/` | 上传文件与示例文件                                     |
 
 ## 运行环境要求
 
 - **PHP 8.0 或更高版本**（代码使用了 `match`、`str_contains`、构造函数属性提升以及 `catch` 中的联合类型）。
 - PHP 扩展：
-  - `pdo_mysql`：数据库访问
-  - `fileinfo`：检查上传图片和 PDF 的 MIME 类型
-  - `session`、`json`：大多数 PHP 版本默认启用
+    - `pdo_mysql`：数据库访问
+    - `fileinfo`：检查上传图片和 PDF 的 MIME 类型
+    - `session`、`json`：大多数 PHP 版本默认启用
 - **MySQL 8.0** 或 **MariaDB 10.4+**（数据表使用 `utf8mb4` 编码）。
 - Web 服务器，例如 Apache（XAMPP / MAMP / WAMP）或 PHP 内置服务器。
 - 首次加载页面需要联网，因为 Bootstrap 和 Bootstrap Icons 通过 jsDelivr CDN 加载。
@@ -107,12 +108,12 @@ php -S localhost:8000
 2. 根据 `database/*.sql` 创建所有数据表。
 3. 补充缺失的字段和外键（例如 `smart_feature_table` 上的 `catalog_id`）。
 4. 从 `data/` 和 `db_setup.php` 写入默认数据，包括：
-   - 3 个默认账户（见下文）
-   - 来自 `data/catalog.json` 的目录条目
-   - 来自 `data/activities.json` 的活动
-   - 来自 `data/community.json` 的社区帖子
-   - 示例 Smart Feature 条目（Catan、Ticket to Ride、Carcassonne、7 Wonders）
-   - 首页轮播图，来自 `img/boardgame-1.jpg` 至 `boardgame-5.jpg`
+    - 3 个默认账户（见下文）
+    - 来自 `data/catalog.json` 的目录条目
+    - 来自 `data/activities.json` 的活动
+    - 来自 `data/community.json` 的社区帖子
+    - 示例 Smart Feature 条目（Catan、Ticket to Ride、Carcassonne、7 Wonders）
+    - 首页轮播图，来自 `img/boardgame-1.jpg` 至 `boardgame-5.jpg`
 
 只有当 `account_table` 为空时才会写入账户数据，因此已有账户不会被覆盖。
 
@@ -120,11 +121,11 @@ php -S localhost:8000
 
 首次运行时会自动创建以下三个账户，可用于测试不同角色。
 
-| 角色 | 邮箱 | 密码 | 姓名 |
-| --- | --- | --- | --- |
+| 角色   | 邮箱                | 密码    | 姓名       |
+|--------|---------------------|---------|------------|
 | 管理员 | `admin@swin.edu.my` | `admin` | Admin User |
-| 用户 1 | `user1@swin.edu.my` | `user1` | Alex Tan |
-| 用户 2 | `user2@swin.edu.my` | `user2` | Sam Lee |
+| 用户 1 | `user1@swin.edu.my` | `user1` | Alex Tan   |
+| 用户 2 | `user2@swin.edu.my` | `user2` | Sam Lee    |
 
 - **admin** 登录后进入 `main_menu_admin.php`，可使用管理后台的各项功能。
 - **user1** 和 **user2** 以普通会员身份登录，进入 `main_menu.php`。
@@ -175,20 +176,23 @@ PASS: Unauthorized access after session invalidation
 
 ## 特别说明
 
-- **管理员权限会与数据库二次核对。** `auth.php` 中的 `requireAdmin()` 不只信任 Session，还会检查该账户在 `account_table` 中是否仍为管理员。如果不是，Session 会被销毁，用户会被跳转到登录页。
-- **目录与 Smart Feature 保持同步。** `catalog_smart_sync.php` 会让 `smart_feature_table` 与 `catalog_info` 保持一致，每次初始化数据库连接时都会执行。
-- **图片以二进制形式存入数据库。** 目录和社区图片保存在数据库中，文件路径作为备用。头像会以文件形式保存在 `profile_images/<邮箱>/` 下，同时也写入数据库。
+- **管理员权限会与数据库二次核对。** `auth.php` 中的 `requireAdmin()` 不只信任 Session，还会检查该账户在 `account_table`
+  中是否仍为管理员。如果不是，Session 会被销毁，用户会被跳转到登录页。
+- **目录与 Smart Feature 保持同步。** `catalog_smart_sync.php` 会让 `smart_feature_table` 与 `catalog_info`
+  保持一致，每次初始化数据库连接时都会执行。
+- **图片以二进制形式存入数据库。** 目录和社区图片保存在数据库中，文件路径作为备用。头像会以文件形式保存在
+  `profile_images/<邮箱>/` 下，同时也写入数据库。
 - **上传内容会被验证。** 图片和 PDF 使用 `fileinfo` 检查 MIME 类型，而不只是看文件扩展名。
 
 ## 常见问题
 
-| 问题 | 可能原因与解决方法 |
-| --- | --- |
-| `Database connection failed.` | MySQL 未启动，或 `db_connect.php` 中的账号密码有误。请查看 PHP 错误日志获取具体信息。 |
-| 空白页或 500 错误 | 开发时可开启 `display_errors`，并查看 Apache 或 PHP 错误日志。 |
-| 图片上传失败 | 在 `php.ini` 中增大 `upload_max_filesize` 和 `post_max_size`，然后重启服务器。 |
+| 问题                             | 可能原因与解决方法                                                                               |
+|----------------------------------|--------------------------------------------------------------------------------------------------|
+| `Database connection failed.`    | MySQL 未启动，或 `db_connect.php` 中的账号密码有误。请查看 PHP 错误日志获取具体信息。            |
+| 空白页或 500 错误                | 开发时可开启 `display_errors`，并查看 Apache 或 PHP 错误日志。                                   |
+| 图片上传失败                     | 在 `php.ini` 中增大 `upload_max_filesize` 和 `post_max_size`，然后重启服务器。                   |
 | 登录后访问管理页面被跳转回登录页 | `account_table` 中该账户的类型不是 `admin`。请检查数据库，或在测试副本上运行 `reformat_db.php`。 |
-| 默认头像缺失 | 确认克隆仓库时 `profile_images/` 文件夹中的文件完整。 |
+| 默认头像缺失                     | 确认克隆仓库时 `profile_images/` 文件夹中的文件完整。                                            |
 
 ## 许可
 

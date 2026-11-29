@@ -90,7 +90,7 @@ function renderFileUpload(array $config): void
 						class = "bi bi-upload"
 						aria-hidden = "true"
 					></i >
-					<span data-file-upload-button-text><?php echo $hasCurrent ? "Replace" : "Upload"; ?></span>
+					<span data-file-upload-button-text><?php echo $hasCurrent ? "Replace" : "Upload"; ?></span >
 				</button >
 				<?php if ( $allowDelete ): ?>
 					<button
